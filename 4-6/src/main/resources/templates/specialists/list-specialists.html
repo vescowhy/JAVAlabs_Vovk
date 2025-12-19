@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Специалисты</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Список специалистов</h1>
+    <a href="/web/specialists/new" class="btn" style="display: inline-block; margin-bottom: 20px;">Добавить специалиста</a>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>ФИО</th>
+            <th>Специализация</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="specialist : ${specialists}">
+            <td th:text="${specialist.id}"></td>
+            <td th:text="${specialist.name}"></td>
+            <td th:text="${specialist.specialization}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/target/
+/.idea/
+/*.iml
+/*.log
+/*.tmp
+/node_modules/
+/.DS_Store
+/Thumbs.db
+
+/application.properties
+/.env
+
+/*.swp
+/*.swo

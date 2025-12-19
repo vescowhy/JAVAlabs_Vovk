@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Главная</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Ветеринарная клиника</h1>
+    <p>Добро пожаловать!</p>
+    <h2>Разделы:</h2>
+    <ul>
+        <li><a href="/web/pets">Питомцы</a> - управление питомцами</li>
+        <li><a href="/web/owners">Хозяева</a> - управление хозяевами</li>
+        <li><a href="/web/medical-histories">Истории болезней</a> - управление медицинскими историями</li>
+        <li><a href="/web/specialists">Специалисты</a> - управление специалистами</li>
+    </ul>
+</div>
+</body>
+</html>

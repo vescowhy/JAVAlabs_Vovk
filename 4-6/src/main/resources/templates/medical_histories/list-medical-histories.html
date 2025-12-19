@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Истории болезней</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1>Список историй болезней</h1>
+    <a href="/web/medical-histories/new" class="btn" style="display: inline-block; margin-bottom: 20px;">Добавить историю</a>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Питомец</th>
+            <th>Диагноз</th>
+            <th>Дата лечения</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="history : ${histories}">
+            <td th:text="${history.id}"></td>
+            <td th:text="${history.pet?.name} ?: 'Неизвестный питомец'"></td>
+            <td th:text="${history.diagnosis}"></td>
+            <td th:text="${#temporals.format(history.treatmentDate, 'dd.MM.yyyy')}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

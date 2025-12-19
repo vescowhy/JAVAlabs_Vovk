@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Добавить специалиста</title>
+</head>
+<body>
+<div layout:fragment="content" class="form-container">
+    <h2>Добавить нового специалиста</h2>
+    <form th:action="@{/web/specialists/new}" th:object="${specialist}" method="post">
+        <div class="form-group">
+            <label for="name">ФИО:</label>
+            <input type="text" id="name" th:field="*{name}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="specialization">Специализация:</label>
+            <input type="text" id="specialization" th:field="*{specialization}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Доступные услуги:</label>
+            <div class="checkbox-group">
+                <input type="checkbox" id="consultation" name="services" value="Консультация">
+                <label for="consultation">Консультация</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="surgery" name="services" value="Хирургия">
+                <label for="surgery">Хирургия</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="vaccination" name="services" value="Вакцинация">
+                <label for="vaccination">Вакцинация</label>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Добавить специалиста</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>
